@@ -38,22 +38,35 @@ by default.
 - **Not yet done on a real phone:** the *Containment* repass scripts (1.3 s
   each in throttled Chromium, untimed on a device), the finale, and the
   tap-to-compose input from #56. The phone is still the only test that counts.
-- **The Q4 2026 Play Store target is eleven days out**, and nothing toward it
-  exists yet: no signing key, no store listing, no privacy policy, no pricing
-  decision. `docs/PLAYTEST.md` has the standing rules for the key.
 
-**Waiting on Chris, cheapest first:**
+**Chris's calls, 2026-12-20:**
+
+- **No ship date.** It is a personal project and it is finished when it is
+  done. The Q4 2026 target is gone, and so is any pressure to cut for it.
+- **One game in seven chapters,** not seven games. The seven titles are
+  chapters of one story, and they ship as one thing.
+- **It must not read like AI slop.** Narrative structure, conflict, mystery
+  and exposition, rich characters and a full world -- and **not one ounce of
+  meta.** Read this as the bar for every line of content from here on.
+- **No price** until the product is ready. The store account, signing key and
+  listing wait until then too.
+
+These change the work rather than the code, and nothing has been reworked for
+them yet. Two follow from them and need care before anyone starts: the
+player-facing words "game", "games", the chooser and the per-game save slots
+now describe chapters; and "meta" has to be pinned down against what exists
+-- `hint`, `objectives`, title cards, the chip bar's offers, completion cards
+-- before any of it is cut. Ask Chris which of those count.
+
+**Waiting on Chris:**
 
 1. Play the finale and the tap input on a phone, and say what is weak.
-2. Ship date: keep Q4 2026, or move it. Then pricing, and how the seven are
-   listed (one app or seven), which `docs/PLAN.md` still marks undecided.
-3. Create the Play Console account and the upload key, both on his machine
-   and never in the repository or CI.
-4. The beat-sheet calls still open: `GAME6_BEATS.md` §8, `GAME5_BEATS.md` §9,
+2. Which existing pieces count as meta (above).
+3. The beat-sheet calls still open: `GAME6_BEATS.md` §8, `GAME5_BEATS.md` §9,
    `GAME4_BEATS.md` §8, `GAME3_BEATS.md` §9, `GAME2_BEATS.md` §11/§12, and
    whether the finale's optional threads (`FINALE_BEATS.md` §8) are wanted.
 
-**Next for an agent, none of which needs Chris:** the audit fix; teaching
+**Next for an agent, none of which needs Chris:** the audit fix (done, #60); teaching
 `measure.mjs` about *The Pipeline* and `packages/agent`; starter files for the
 scripts players still type from nothing (open since "Strip the boring");
 then *The Pipeline*'s beat sheet, for Chris to approve before any content.
