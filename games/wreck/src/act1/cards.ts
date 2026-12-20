@@ -1,6 +1,6 @@
 import type { Vfs } from '@sigkill/machine';
 import { asArt, type BeatLine } from '@sigkill/quest';
-import { SAFE_COLS, blockWord, centre, frame, stack } from '@sigkill/ascii';
+import { SAFE_COLS, blockWord, centre, frame, indent, stack, width } from '@sigkill/ascii';
 import { readCompartment } from './art.js';
 
 /**
@@ -65,10 +65,15 @@ export const ORACLE_CANDID = face('▄▄    ▄▄', '▀▀▀▀▀▀');
  * being a title and starts being a watermark.
  */
 export function titleCard(): string[] {
-  return stack([
-    centre(blockWord('SIGKILL'), SAFE_COLS),
-    centre(['───────  I.  THE WRECK  ───────'], SAFE_COLS),
-  ], 1);
+  // The O is narrower at the top and bottom. Centre the five rows as a
+  // single block so the rest of the letters stay aligned.
+  const zero = blockWord('ZERO');
+  return [
+    ...indent(zero, Math.floor((SAFE_COLS - width(zero)) / 2)),
+    ...centre(['─ SOULS ABOARD ─'], SAFE_COLS),
+    '',
+    ...centre(['───────  I.  THE WRECK  ───────'], SAFE_COLS),
+  ];
 }
 
 export interface ShipState {

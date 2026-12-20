@@ -146,7 +146,8 @@ export function chooserLines(
   saved: ReadonlySet<string>,
   cols = 34,
 ): string[] {
-  const lines: string[] = ['', '  SIGKILL', ''];
+  const prompt = entries.length === 1 ? '  Type 1 to begin.' : `  Type 1-${entries.length} to begin.`;
+  const lines: string[] = ['', '  ZERO SOULS ABOARD', prompt, ''];
   for (const [index, { adventure }] of entries.entries()) {
     const mark = saved.has(adventure.id) ? ' [in progress]' : '';
     lines.push(`  ${index + 1}. ${adventure.title}${mark}`);
@@ -154,8 +155,8 @@ export function chooserLines(
     for (const line of wrap(adventure.blurb.join(' '), Math.max(10, cols - 5))) lines.push(`     ${line}`);
     lines.push('');
   }
-  lines.push(entries.length === 1 ? '  Type 1 to begin.' : `  Type 1-${entries.length} to begin.`);
-  lines.push('');
+  // The chapter list spans several phone screens. Keep the prompt at both ends.
+  lines.push(prompt, '');
   return lines;
 }
 

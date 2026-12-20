@@ -691,16 +691,7 @@ function refreshPrompt(): void {
  * gated on exactly one of those being pleasant.
  */
 function showChooser(): void {
-  /*
-   * The real width, not the fallback.
-   *
-   * `chooserLines` clips each blurb so it cannot wrap, and its default is the
-   * 34 columns of a portrait phone. Nothing was passing a width, so every
-   * blurb in the series was cut at 29 characters on every screen -- including
-   * a desktop showing seventy. Found by screenshotting the chooser, which is
-   * the only way it could have been: the unit test passed, because clipping
-   * to 29 is exactly what it asserts when it asks whether the lines fit.
-   */
+  // Wrap the chapter descriptions at the actual terminal width.
   const saved = savedAdventures(library.map((e) => e.adventure.id));
   for (const line of chooserLines(library, saved, view.columns)) {
     write(line, 'system');
@@ -755,6 +746,9 @@ async function submit(raw: string): Promise<void> {
    * chooser exists.
    */
   if (choosing) {
+    // Follow the selection or error message after browsing the chapter list.
+    scrollToEnd();
+    requestAnimationFrame(refreshScrollRail);
     const picked = chosen(library, command);
     if (!picked) {
       write(`Not one of them. Type 1-${library.length}.`, 'err');
@@ -1860,10 +1854,12 @@ buildSymbolRow();
 refreshChips();
 scrollToEnd();
 refreshScrollRail();
-// Again after the first frame: the view measures its grid from a
-// ResizeObserver, so the rail drawn during boot is sized off a guess and sits
-// in the wrong place until something else happens to refresh it.
-requestAnimationFrame(() => refreshScrollRail());
+// Size the rail against the measured grid. A new player should see the title
+// and chapter one first, even when the list fills several phone screens.
+requestAnimationFrame(() => {
+  if (choosing) view.scrollBy(view.scrollMax);
+  refreshScrollRail();
+});
 input.focus();
 
 // Exported for the console during development.

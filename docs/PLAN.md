@@ -1,4 +1,4 @@
-# SIGKILL — development plan
+# Zero Souls Aboard — development plan
 
 > **2026-09-20:** [STORY_AND_GAME_PLAN.md](STORY_AND_GAME_PLAN.md) supersedes
 > this document's narrative, fixed game count, and curriculum order, and

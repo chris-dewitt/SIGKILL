@@ -45,7 +45,7 @@ the top of the screen.
 ## 2. The APK — minutes, and no local toolchain
 
 Built in CI by `.github/workflows/apk.yml`, which produces
-`sigkill-debug-<sha>` as a downloadable artifact.
+`zero-souls-aboard-debug-<sha>` as a downloadable artifact.
 
 - **Already built:** every merge to `main` has one attached to it. Actions →
   the run for that commit → Artifacts.
@@ -80,7 +80,7 @@ git push origin v0.1.0-playtest
 ```
 
 Any tag starting with `v` runs the same build, then attaches
-`sigkill-<tag>.apk` to a GitHub Release marked as a prerelease.
+`zero-souls-aboard-<tag>.apk` to a GitHub Release marked as a prerelease.
 
 **That asset is a public download.** This repository is public, so anybody
 with the link gets a working build in one tap. The source is public under

@@ -1,4 +1,4 @@
-# SIGKILL — story and game plan
+# Zero Souls Aboard — story and game plan
 
 Planning baseline: 2026-09-20. Written from Chris's planning session and the current working copy.
 

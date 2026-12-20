@@ -1,6 +1,6 @@
 # @sigkill/machine
 
-A deterministic virtual computer. Every SIGKILL adventure runs on one.
+A deterministic virtual computer. Every chapter of Zero Souls Aboard runs on one.
 
 Zero runtime dependencies. Runs in Node and in a browser. 21 kB gzipped,
 57 commands.

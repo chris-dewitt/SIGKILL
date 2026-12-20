@@ -134,7 +134,7 @@ jobs:
           done
           if [ "$status" -ne 0 ]; then
             echo
-            echo 'SIGKILL ships entirely offline and asks for nothing.'
+            echo 'Zero Souls Aboard ships entirely offline and asks for nothing.'
             echo 'See docs/ANDROID.md.'
             exit 1
           fi
@@ -144,7 +144,7 @@ jobs:
           # The head commit, not `github.sha`: on a pull_request event that is
           # the ephemeral merge commit, and an artifact named after a commit
           # that is on no branch cannot be matched to the build it came from.
-          name: sigkill-debug-${{ github.event.pull_request.head.sha || github.sha }}
+          name: zero-souls-aboard-debug-${{ github.event.pull_request.head.sha || github.sha }}
           path: apps/terminal/android/app/build/outputs/apk/debug/app-debug.apk
           # Long enough to play, short enough not to accumulate. Note that
           # this repository is public, and so are its build artifacts.
@@ -179,7 +179,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: sigkill-debug-${{ github.sha }}
+          name: zero-souls-aboard-debug-${{ github.sha }}
 
       # `gh` ships on the runner and authenticates with the job's own token,
       # so publishing needs no third-party action and no stored credential.
@@ -204,11 +204,11 @@ jobs:
             exit 1
           fi
 
-          apk="sigkill-$TAG.apk"
+          apk="zero-souls-aboard-$TAG.apk"
           mv app-debug.apk "$apk"
           ls -l "$apk"
           gh release create "$TAG" "$apk" \
-            --title "SIGKILL $TAG" \
+            --title "Zero Souls Aboard $TAG" \
             --prerelease \
             --notes "$(cat <<'NOTES'
           A playtest build. Not the Play release.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ROOT_USER } from '@sigkill/machine';
-import { SAFE_COLS } from '@sigkill/ascii';
+import { FONT_ROWS, SAFE_COLS, blockWord } from '@sigkill/ascii';
 import { bootWreck, coldOpen, epilogue } from '../src/world.js';
 import { deckMap, pressurePanel, readCompartment } from '../src/act1/art.js';
 import {
@@ -283,8 +283,12 @@ describe('the set-piece cards', () => {
     const { machine } = bootWreck();
     const opening = coldOpen(machine).map((l) => (typeof l === 'string' ? l : l.art)).join('\n');
     const ending = epilogue(machine).map((l) => (typeof l === 'string' ? l : l.art)).join('\n');
-    const logo = titleCard()[0]!;
-    expect(opening).toContain(logo);
+    const rows = titleCard().slice(0, FONT_ROWS);
+    const left = rows[0]!.indexOf('█');
+    expect(rows.map((row) => row.slice(left))).toEqual(blockWord('ZERO'));
+    const logo = rows.join('\n');
+    expect(opening.split(logo)).toHaveLength(2);
+    expect(opening).toContain('SOULS ABOARD');
     // A logo that reappears stops being a title and becomes a watermark.
     expect(ending).not.toContain(logo);
   });

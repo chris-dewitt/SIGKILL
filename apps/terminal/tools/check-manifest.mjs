@@ -30,7 +30,7 @@ const unexpected = permissions.filter((p) => !allowed.has(p));
 if (unexpected.length > 0) {
   failures.push(
     `unexpected permissions: ${unexpected.join(', ')}\n` +
-      '    SIGKILL ships entirely offline. INTERNET in particular is removed on\n' +
+      '    Zero Souls Aboard ships entirely offline. INTERNET in particular is removed on\n' +
       '    purpose so the app provably cannot reach the network. See docs/ANDROID.md.',
   );
 }

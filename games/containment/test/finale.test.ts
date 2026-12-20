@@ -157,12 +157,13 @@ describe('rule 3: text from a filing steers a tool, never code', () => {
   });
 });
 
-describe('the series ends', () => {
+describe('the story ends', () => {
   it('sets the determination aside and shows the yard, NAV-7 released', () => {
     const ending = epilogue(boot().machine).map((l) => (typeof l === 'string' ? l : l.art)).join('\n');
     expect(ending).toMatch(/determination is set aside/);
     expect(ending).toMatch(/BERTH 17 {3}KV-1140 {2}NAV-7/);
     expect(ending).toMatch(/RELEASED/);
+    expect(ending).toContain('ZERO SOULS ABOARD');
     for (const row of ending.split('\n').filter((l) => /[┌│└▓]/.test(l))) expect(row.length, row).toBeLessThanOrEqual(34);
   });
 
