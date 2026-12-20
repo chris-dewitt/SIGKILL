@@ -224,9 +224,6 @@ export function seedAnnexe(vfs: Vfs, user: User): Dataset {
       '',
       'python3 is here. You will need it.',
       '',
-      'Type  objectives  for what you are trying to establish.',
-      'Type  hint  when you are stuck.',
-      '',
     ),
     user,
   );

@@ -150,6 +150,20 @@ Write the `nudge` as something a character would say and the `command` as
 something an engineer would say. The tier is the register, not just the
 specificity.
 
+## No meta
+
+The player is never addressed from outside the story. That rules out:
+
+- a file, a character or a cold open that names `hint`, `objectives` or
+  `chapters`. ORACLE can offer help ("Ask me"); the chip bar carries the
+  command. `apps/terminal/test/library.test.ts` checks the cold opens and
+  epilogues.
+- counts, progress bars, tallies, "N of M", "complete", "thank you for
+  playing". An ending is `END OF CHAPTER n`, and the last is `THE END`.
+- naming an objective that has not been raised yet. The board shows what is
+  open and what is settled, and nothing ahead.
+- "game" on screen. They are chapters.
+
 ## Length
 
 A phone shows about thirty-eight columns. `apps/terminal/test/density.test.ts`

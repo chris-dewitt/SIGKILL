@@ -42,11 +42,18 @@ test('sqlite3 works in the real app, and the database is a real file', async ({ 
   await run("sqlite3 archive.db \"INSERT INTO crew(name) VALUES ('vasquez'),('dewitt');\"");
 
   // Read the rows back through the Machine, which is where the game reads them.
-  const rows = await page.evaluate(async () => {
-    const m = (window as unknown as { machine: { exec(c: string): Promise<{ stdout: string }> } }).machine;
-    return (await m.exec("sqlite3 archive.db 'SELECT id, name FROM crew ORDER BY id;'")).stdout;
-  });
-  expect(rows).toBe('1|vasquez\n2|dewitt\n');
+  // Polled: the input clears when the command is submitted, not when the
+  // Worker has finished the INSERT, and reading too early sees no rows.
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          const m = (window as unknown as { machine: { exec(c: string): Promise<{ stdout: string }> } }).machine;
+          return (await m.exec("sqlite3 archive.db 'SELECT id, name FROM crew ORDER BY id;'")).stdout;
+        }),
+      { timeout: 30_000 },
+    )
+    .toBe('1|vasquez\n2|dewitt\n');
 
   // And the wasm came from our own origin, not a CDN.
   const external = await page.evaluate(() =>

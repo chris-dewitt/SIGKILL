@@ -134,23 +134,21 @@ export const entry = (id: string): Entry | undefined =>
   LIBRARY.find((row) => row.adventure.id === id);
 
 /**
- * The chooser, as lines.
+ * The contents page, as lines.
  *
- * Pure so that what it says in each state is a unit test rather than something
- * you have to open a browser to find out -- the same reason `statusRows` is
- * pure. `saved` marks the runs already in progress, because the single most
- * useful thing this screen can tell a returning player is where they were.
+ * One game in seven chapters (Chris, 2026-12-20), so this reads like the front
+ * of a book: the chapter, its name and a few lines in its own voice. What a
+ * chapter teaches is not printed -- that is the course talking, not the story
+ * -- and neither is which runs are in progress, since only a brand-new player
+ * ever sees this page.
+ *
+ * Pure so that what it says is a unit test rather than something you have to
+ * open a browser to find out -- the same reason `statusRows` is pure.
  */
-export function chooserLines(
-  entries: readonly Entry[],
-  saved: ReadonlySet<string>,
-  cols = 34,
-): string[] {
+export function chooserLines(entries: readonly Entry[], cols = 34): string[] {
   const lines: string[] = ['', '  SIGKILL', ''];
   for (const [index, { adventure }] of entries.entries()) {
-    const mark = saved.has(adventure.id) ? ' [in progress]' : '';
-    lines.push(`  ${index + 1}. ${adventure.title}${mark}`);
-    lines.push(`     ${adventure.teaches}`);
+    lines.push(`  ${index + 1}  ${adventure.title}`);
     for (const line of wrap(adventure.blurb.join(' '), Math.max(10, cols - 5))) lines.push(`     ${line}`);
     lines.push('');
   }

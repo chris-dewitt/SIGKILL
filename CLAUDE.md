@@ -221,7 +221,8 @@ Half a day of probing; it would have cost the whole act.
 
 **Every game is launchable.** `packages/quest/src/adventure.ts` is the
 `Adventure` contract, each game exports a descriptor, and `apps/terminal` keeps
-one save slot per game with a chooser and a `games` command. Add a game by
+one save slot per game with a chooser and a `chapters` command (`games` is an
+alias). To the player they are chapters of one story: never say "game" on screen. Add a game by
 adding a descriptor and one line to `apps/terminal/src/library.ts`; if it needs
 more than that, the contract is wrong rather than the game. A game that is more
 than one machine also implements `AdventureSession.snapshot()`, or a reload
