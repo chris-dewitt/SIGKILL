@@ -19,6 +19,12 @@ this file is the one that gets updated.
 
 Settled during planning. Closed unless deliberately reopened.
 
+> **Reopened since (noted 2026-12-20):** *Mobile input* -- Chris asked to stop
+> typing code (#56), so the chip bar now composes whole lines by tap. *AGI
+> engine* and *Model delivery* -- the finale shipped on the glass-box agent in
+> `packages/agent`, with no bundled on-device model, so there is nothing for
+> Play Asset Delivery to carry. The rows below are kept as they were decided.
+
 | Question | Decision |
 |----------|----------|
 | Code execution | Real engines, authored world. Valid-but-unanticipated commands must work. |

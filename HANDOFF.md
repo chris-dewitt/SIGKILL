@@ -1,5 +1,59 @@
 # SIGKILL — handoff
 
+## State of play, 2026-12-20
+
+A review of the repository, a month after the last merge (#58, 2026-11-21).
+Read this before the dated sections below; they are a log, newest first.
+
+**Healthy.** `main` is green: `pnpm check` passes all 20 tasks, and CI's
+`check`, `audit` and `debug-apk` jobs passed on `417960a`. No PR is open and
+`WORKING_ON.md` has no claims.
+
+**Built.** All seven games, the finale included. Since the last state of play:
+*The Archive* rebuilt, the feel pass, the *Containment* repass, the finale
+(TRIAGE and v43), tap-instead-of-type, the density caps, and the flat screen
+by default.
+
+**Found in this review:**
+
+- **`pnpm audit` now fails, and CI's `audit` job will go red on the next PR.**
+  29 advisories (1 critical, 25 high) were published after #58 passed. Every
+  one is in build-time tooling: `tar`, `cross-spawn`, `semver` and `minimatch`
+  under `@capacitor/cli`, and `ws` under `pyodide`'s Node side. None is in the
+  shipped bundle, but the job does not know that, and it is right to be
+  strict. The fix is a Capacitor CLI upgrade or `pnpm.overrides`, checked
+  with `cap sync android` and the APK workflow, not a weaker audit level.
+- **The content gate no longer holds everywhere.** `node tools/measure.mjs`
+  reports *The Deposit* at 47.7% against the 40% gate. It also does not
+  measure *The Pipeline*, and it does not count `packages/agent` against *The
+  Containment*, so its *Containment* figure is low. The script needs both
+  before the gate means anything again.
+- **The Pipeline is still the thin game:** about 240 lines of content, one
+  generated ladder step per objective. The beat sheet and depth pass decided
+  on 2026-10-20 have not happened.
+- **Not yet done on a real phone:** the *Containment* repass scripts (1.3 s
+  each in throttled Chromium, untimed on a device), the finale, and the
+  tap-to-compose input from #56. The phone is still the only test that counts.
+- **The Q4 2026 Play Store target is eleven days out**, and nothing toward it
+  exists yet: no signing key, no store listing, no privacy policy, no pricing
+  decision. `docs/PLAYTEST.md` has the standing rules for the key.
+
+**Waiting on Chris, cheapest first:**
+
+1. Play the finale and the tap input on a phone, and say what is weak.
+2. Ship date: keep Q4 2026, or move it. Then pricing, and how the seven are
+   listed (one app or seven), which `docs/PLAN.md` still marks undecided.
+3. Create the Play Console account and the upload key, both on his machine
+   and never in the repository or CI.
+4. The beat-sheet calls still open: `GAME6_BEATS.md` §8, `GAME5_BEATS.md` §9,
+   `GAME4_BEATS.md` §8, `GAME3_BEATS.md` §9, `GAME2_BEATS.md` §11/§12, and
+   whether the finale's optional threads (`FINALE_BEATS.md` §8) are wanted.
+
+**Next for an agent, none of which needs Chris:** the audit fix; teaching
+`measure.mjs` about *The Pipeline* and `packages/agent`; starter files for the
+scripts players still type from nothing (open since "Strip the boring");
+then *The Pipeline*'s beat sheet, for Chris to approve before any content.
+
 ## Flat by default, 2026-11-21
 
 After the phone playtest Chris preferred the plain TEXT copy screen to the
