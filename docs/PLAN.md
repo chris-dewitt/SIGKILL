@@ -31,8 +31,8 @@ Settled during planning. Closed unless deliberately reopened.
 | Stack | TypeScript core; Kotlin for the on-device LLM plugin; Python for the authoring toolchain; GLSL for the CRT. |
 | Mobile input | Real keyboard plus a context-aware chip bar. Not tap-to-compose. |
 | Audience | Two tracks — **Cadet** (zero experience) and **Operator** (knows Python, weak on infra). Built for Chris first. |
-| Business | No ads, no subscription, no accounts. Pricing is not decided. |
-| Distribution | Play Store first, targeting Q4 2026. How the seven are listed is not decided. |
+| Business | No ads, no subscription, no accounts. No price until the product is ready (Chris, 2026-12-20). |
+| Distribution | Play Store first, **no ship date** -- a personal project, done when it is done. One game in seven chapters, listed as one (Chris, 2026-12-20). |
 | Progression | Metroidvania skill-gating plus immersive-sim solution depth. Roguelite survives as an optional endless mode. |
 | Art | Monochrome blocky sprites on phosphor CRT, one accent hue per adventure, pure ASCII for diegetic moments. |
 | AGI engine | Glass-box simulated model for teaching; real bundled on-device model for the finale. |
