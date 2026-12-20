@@ -21,8 +21,12 @@ by default.
   one is in build-time tooling: `tar`, `cross-spawn`, `semver` and `minimatch`
   under `@capacitor/cli`, and `ws` under `pyodide`'s Node side. None is in the
   shipped bundle, but the job does not know that, and it is right to be
-  strict. The fix is a Capacitor CLI upgrade or `pnpm.overrides`, checked
-  with `cap sync android` and the APK workflow, not a weaker audit level.
+  strict. **Fixed the same day** with five `pnpm.overrides` in the root
+  `package.json`, each bounded to its own major except `tar`, which only has
+  fixes in 8. The Capacitor CLI calls nothing but `tar.extract`, and
+  Capacitor 8 itself depends on tar 8; its template extraction was run against
+  tar 8.1.10 and `cap sync android` passes. Drop the overrides when Capacitor
+  moves to 8.
 - **The content gate no longer holds everywhere.** `node tools/measure.mjs`
   reports *The Deposit* at 47.7% against the 40% gate. It also does not
   measure *The Pipeline*, and it does not count `packages/agent` against *The
