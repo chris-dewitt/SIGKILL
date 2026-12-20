@@ -43,6 +43,10 @@ agents editing it at once will conflict. Claim it explicitly.
 | `packages/crt` | Phosphor renderer: buffer, glyph atlas, WebGL2 CRT pass. |
 | `packages/quest` | Objectives and hint ladders. Read `docs/HINTS.md` before authoring one. |
 | `packages/editor` | vi and nano. Pure state machines; read `docs/FULLSCREEN.md`. |
+| `packages/ml` | A real transformer small enough to read: the glass box. |
+| `packages/agent` | A glass-box agent with one deliberate flaw: the finale's engine. |
+| `packages/ascii` | Frames, gauges, sparklines and the block font. |
+| `packages/audio` | Sound synthesised from game state. No audio files. |
 | `apps/terminal` | The playable terminal; becomes the Capacitor app. |
 | `games/wreck` | Adventure 1: the NAV-7 world seed and the Act I objectives. |
 | `games/archive` | Adventure 2: Ferryman's Rest, the claims database, SQL. |
@@ -50,5 +54,5 @@ agents editing it at once will conflict. Claim it explicitly.
 | `games/fork` | Adventure 4: Pell's deposit office, the repository, Git. |
 | `games/deposit` | Adventure 5: the machine floor, a fleet of hosts, operations. |
 | `games/pipeline` | Adventure 6: Merrick's intake, batches and replay, data engineering. |
-| `games/containment` | Adventure 7 and the finale: the annexe, the evaluation, models. |
+| `games/containment` | Adventure 7 and the finale: making a model, then TRIAGE and v43. |
 

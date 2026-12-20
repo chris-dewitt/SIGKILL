@@ -199,8 +199,9 @@ a fleet of hosts), and *The Pipeline* (data engineering). Run `pnpm check` for t
 written here; it was wrong in this file for three games running.
 
 The 40% gate was applied through game six and held each
-time — `node tools/measure.mjs` computes it, and `HANDOFF.md` has the latest
-table. **The series is seven games and it ends** -- Chris, 2026-10-09; the
+time it was applied — `node tools/measure.mjs` computes it. As of 2026-12-20
+*The Deposit* measures over it and the script does not yet know *The
+Pipeline* or `packages/agent`; `HANDOFF.md`'s state of play has the detail. **The series is seven games and it ends** -- Chris, 2026-10-09; the
 back half was folded into the games that exist. *The Containment* is game
 seven and the finale. `docs/PLAN.md` has the order and where each struck
 subject went; `docs/PLAYABILITY_PASS.md` covers the playability pass.
