@@ -7,6 +7,7 @@ import { OFFICE_MS } from '@sigkill/fork';
 import { BERTH_MS } from '@sigkill/harness';
 import { INTAKE_MS } from '@sigkill/pipeline';
 import { WAKE_MS } from '@sigkill/wreck';
+import { chapterName } from '../src/cards.js';
 import { chooserLines, chosen, entry, offered, LIBRARY } from '../src/library.js';
 
 /**
@@ -19,7 +20,6 @@ import { chooserLines, chosen, entry, offered, LIBRARY } from '../src/library.js
  */
 
 const ids = LIBRARY.map((row) => row.adventure.id);
-const none = new Set<string>();
 const both = { python: {} as never, sql: {} as never };
 
 describe('the library', () => {
@@ -93,32 +93,32 @@ describe('what this host can offer', () => {
 });
 
 describe('what the chooser says', () => {
-  it('numbers them and tells the player what to type', () => {
-    const lines = chooserLines(offered(both), none);
+  it('numbers the chapters and tells the player what to type', () => {
+    const lines = chooserLines(offered(both));
     expect(lines[1]?.trim()).toBe('ZERO SOULS ABOARD');
     expect(lines[2]).toBe('  Type 1-7 to begin.');
-    expect(lines.join('\n')).toContain('1. The Wreck');
-    expect(lines.join('\n')).toContain('2. The Archive');
-    expect(lines.join('\n')).toContain('3. The Harness');
-    expect(lines.join('\n')).toContain('4. The Fork');
-    expect(lines.join('\n')).toContain('5. The Deposit');
-    expect(lines.join('\n')).toContain('6. The Pipeline');
-    expect(lines.join('\n')).toContain('7. The Containment');
+    expect(lines.join('\n')).toContain('1  The Wreck');
+    expect(lines.join('\n')).toContain('2  The Archive');
+    expect(lines.join('\n')).toContain('3  The Harness');
+    expect(lines.join('\n')).toContain('4  The Fork');
+    expect(lines.join('\n')).toContain('5  The Deposit');
+    expect(lines.join('\n')).toContain('6  The Pipeline');
+    expect(lines.join('\n')).toContain('7  The Containment');
     expect(lines.at(-2)).toBe('  Type 1-7 to begin.');
   });
 
-  it('marks the runs already in progress, which is the useful part', () => {
-    const lines = chooserLines(offered(both), new Set(['archive'])).join('\n');
-    expect(lines).toContain('2. The Archive [in progress]');
-    expect(lines).not.toContain('1. The Wreck [in progress]');
+  it('reads like a contents page, not a course', () => {
+    const text = chooserLines(offered(both)).join('\n');
+    for (const { adventure } of offered(both)) expect(text).not.toContain(adventure.teaches);
+    expect(text).not.toContain('[in progress]');
   });
 
-  it('does not say 1-1 when only one game can run', () => {
-    expect(chooserLines(offered(both).slice(0, 1), none).at(-2)).toBe('  Type 1 to begin.');
+  it('does not say 1-1 when only one chapter can run', () => {
+    expect(chooserLines(offered(both).slice(0, 1)).at(-2)).toBe('  Type 1 to begin.');
   });
 
   it('fits a narrow phone', () => {
-    for (const line of chooserLines(offered(both), none, 34)) {
+    for (const line of chooserLines(offered(both), 34)) {
       expect(line.length, line).toBeLessThanOrEqual(34);
     }
   });
@@ -133,7 +133,7 @@ describe('what the chooser says', () => {
    * width at all.
    */
   it('uses the width it is given', () => {
-    const wide = chooserLines(offered(both), none, 70);
+    const wide = chooserLines(offered(both), 70);
     expect(Math.max(...wide.map((l) => l.length))).toBeGreaterThan(40);
     for (const line of wide) expect(line.length).toBeLessThanOrEqual(70);
   });
@@ -145,7 +145,7 @@ describe('what the chooser says', () => {
    */
   it('keeps every word of every blurb, in order, at any width', () => {
     for (const cols of [28, 34, 38, 52, 70]) {
-      const text = chooserLines(offered(both), none, cols).join(' ').replace(/\s+/g, ' ');
+      const text = chooserLines(offered(both), cols).join(' ').replace(/\s+/g, ' ');
       for (const { adventure } of offered(both)) {
         expect(text, `${adventure.id} at ${cols}`).toContain(adventure.blurb.join(' ').replace(/\s+/g, ' '));
       }
@@ -240,26 +240,33 @@ describe('the series hangs together in the order it is played', () => {
     }
   });
 
-  it('sends the player to the next game, and the last one nowhere', () => {
+  /*
+   * A chapter ends the way a chapter in a book does. It used to end on
+   * "THE ARCHIVE — COMPLETE / type games for The Harness", which is the game
+   * talking about itself (Chris, 2026-12-20). The chip bar offers the way on.
+   */
+  it('never has a character tell the player which command to use for help', () => {
+    const world = new Machine({ hostname: 'nowhere' });
+    for (const { adventure } of inOrder) {
+      const text = [...adventure.coldOpen(world), ...adventure.epilogue(world)]
+        .map((line) => (typeof line === 'string' ? line : line.art))
+        .join('\n');
+      expect(text, adventure.title).not.toMatch(/\b(hint|objectives|games|chapters)\b/);
+    }
+  });
+
+  it('ends each chapter in words, the last one for good, and never gives an instruction', () => {
     const world = new Machine({ hostname: 'nowhere' });
     for (const [i, { adventure }] of inOrder.entries()) {
       const ending = adventure
         .epilogue(world)
         .map((line) => (typeof line === 'string' ? line : line.art))
         .join('\n');
-      const next = inOrder[i + 1]?.adventure;
-
-      if (next) {
-        expect(ending, `${adventure.title} should point at ${next.title}`).toContain(next.title);
-        continue;
-      }
-      // The finale names no successor, because there is not one.
-      for (const other of inOrder.slice(0, -1)) {
-        expect(
-          ending,
-          `${adventure.title} is last and should not send anybody to ${other.adventure.title}`,
-        ).not.toContain(other.adventure.title);
-      }
+      const last = i === inOrder.length - 1;
+      expect(ending, adventure.title).toContain(
+        last ? 'THE END' : `END OF ${chapterName(adventure.number).toUpperCase()}`,
+      );
+      expect(ending, adventure.title).not.toMatch(/\btype\b|\bgames\b|complete\b|thank you for playing/i);
     }
   });
 });

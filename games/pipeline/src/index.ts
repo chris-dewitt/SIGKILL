@@ -29,6 +29,6 @@ export const PIPELINE: Adventure = {
     'MERRICK: Four events. Two claims. One rejected row waiting for its sender.',
     'MERRICK: The retry changed nothing. The late delivery counted. Nobody pays twice.',
     'LUNA: Tomorrow\'s batch gets the recipe. You get lunch.',
-    '', '  THE PIPELINE — COMPLETE', '  Keep experimenting, or type games for The Containment.', '',
+    '', '  END OF CHAPTER SIX', '',
   ],
 };

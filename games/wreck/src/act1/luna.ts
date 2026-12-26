@@ -617,7 +617,7 @@ const LUNA_ASIDES: readonly (readonly string[])[] = [
   ['LUNA: You are allowed to type the wrong thing. Nothing here is graded', 'LUNA: and nothing here is load-bearing until you tell it to be.'],
   ['LUNA: If it helps: Vasquez got stuck on this one too. It is in her', 'LUNA: shell history, four times in a row, which is how I know.'],
   ['LUNA: Ask the machine before you ask us. It is the one aboard that has', 'LUNA: never had a reason to be gentle with you.'],
-  ['LUNA: Take the next hint. Nobody is counting, and I have watched you', 'LUNA: read a manual in front of people before.'],
+  ['LUNA: Ask me again. I have watched you read a manual', 'LUNA: in front of people before.'],
 ];
 
 export function lunaAside(world: World, turn: number): string[] {

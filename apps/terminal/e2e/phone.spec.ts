@@ -239,7 +239,7 @@ test.describe('the series chooser', () => {
     await expect(page.locator('[aria-label="Ship status"]')).toContainText('ELLEN MAY', { timeout: 15_000 });
     await expect(page.locator('[aria-label="Ship status"]')).not.toContainText('AIR');
 
-    await run(page, 'games');
+    await run(page, 'chapters');
     await expect(page.locator('#input')).toHaveValue('');
   });
 });

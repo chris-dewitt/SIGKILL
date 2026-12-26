@@ -389,7 +389,7 @@ describe('the act can be finished', () => {
     const open = coldOpen().map((l) => (typeof l === 'string' ? l : l.art)).join('\n');
     const close = epilogue().map((l) => (typeof l === 'string' ? l : l.art)).join('\n');
     expect(open).toContain('Kerr wants your program, tests');
-    expect(close).toContain('THE HARNESS — COMPLETE');
+    expect(close).toContain('END OF CHAPTER THREE');
     const shared = open.split('\n').filter((l) => l.trim().length > 20 && close.includes(l));
     expect(shared).toEqual([]);
   });

@@ -182,7 +182,7 @@ describe('the act can be finished', () => {
     const open = prose(coldOpen(machine));
     const close = prose(epilogue(machine));
     expect(open).toContain('listed you as cargo');
-    expect(close).toContain('THE ARCHIVE — COMPLETE');
+    expect(close).toContain('END OF CHAPTER TWO');
     const shared = open.split('\n').filter((l) => l.trim().length > 20 && close.includes(l));
     expect(shared).toEqual([]);
   });

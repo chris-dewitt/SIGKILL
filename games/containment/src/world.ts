@@ -117,7 +117,7 @@ export function coldOpen(): BeatLine[] {
     "KERR: Reproduce the number. Then tell me what it measures.",
     "LUNA: A pile of numbers made a decision about our friends. Let us ask it to show its work.",
     "LUNA: Kerr's note is in your home; the vendor's report, in /srv/disclosure. model card says what it claims.",
-    "LUNA: Read Oduya's answer early. hint if you get stuck.",
+    "LUNA: Read Oduya's answer early. She saw this coming before anyone.",
   ];
 }
 
@@ -166,10 +166,8 @@ export function epilogue(world?: World): BeatLine[] {
     ...(sawHerself ? ['LUNA: I am still thinking about mine. Walk with me?'] : []),
     'LUNA: Berth seventeen. Doc, can we go aboard? Hollis says somebody left a light on in the galley.',
     '',
-    '  THE CONTAINMENT — COMPLETE',
+    '  THE END',
     '  ZERO SOULS ABOARD',
-    '  Thank you for playing.',
-    '  Type games to go back to any of the seven.',
     '',
   ];
 }

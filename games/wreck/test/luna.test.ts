@@ -243,7 +243,7 @@ describe('the ending is no longer the lore dump', () => {
     const ending = spoken(epilogue(w.machine));
     expect(ending).not.toContain('114 mark 9');
     expect(ending).not.toContain('v43');
-    expect(ending).toContain('ACT I COMPLETE');
+    expect(ending).toContain('END OF CHAPTER ONE');
   });
 
   it('still ends, in ORACLE alone, for a player who left her stopped', async () => {
@@ -253,7 +253,7 @@ describe('the ending is no longer the lore dump', () => {
 
     const ending = spoken(epilogue(w.machine));
     expect(ending).not.toContain('LUNA:');
-    expect(ending).toContain('ACT I COMPLETE');
+    expect(ending).toContain('END OF CHAPTER ONE');
   });
 });
 

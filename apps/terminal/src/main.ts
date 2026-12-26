@@ -12,12 +12,11 @@ import {
   clearSave,
   readLastPlayed,
   readSave,
-  savedAdventures,
   writeLastPlayed,
   writeSave,
 } from './save.js';
 import { gaugesOf, statusRows, type Gauge, type ShipStatus } from './status.js';
-import { changeRows, gaugeChanges, ornament, titleRows } from './cards.js';
+import { chapterName, titleRows } from './cards.js';
 import { chooserLines, chosen, entry, offered, LIBRARY, type Entry } from './library.js';
 import { insertWord, nextWords } from './next.js';
 
@@ -133,50 +132,45 @@ const CRLF = '\n';
 let wiping = false;
 
 /**
- * The series, and how to open one.
+ * The chapters, and how to open one.
  *
  * A host command for the same reason `palette` is one: the Machine has no idea
  * there is more than one world, and must not learn. It is also the only thing
- * that makes the other two games reachable for a player who has already chosen
+ * that makes the other chapters reachable for a player who has already chosen
  * once -- the chooser is shown to a new player and then never again, which is
  * right, and would otherwise be a one-way door.
  */
-function gamesCommand(): CommandSpec {
+function chaptersCommand(name: 'chapters' | 'games'): CommandSpec {
   return {
-    name: 'games',
-    summary: 'list the adventures, and open one',
+    name,
+    summary: 'list the chapters, and open one',
     manual:
-      'games [name]' + CRLF + CRLF +
-      'With no argument, list the adventures and which have a run in progress.' + CRLF +
-      'With a name or a number, open that one. Each keeps its own save, so' + CRLF +
-      'leaving one does not end it.' + CRLF,
+      `${name} [name]` + CRLF + CRLF +
+      'With no argument, list the chapters. With a name or a number, open' + CRLF +
+      'that one. Each keeps its own place, so leaving one does not end it.' + CRLF,
     plain:
-      'Shows the list of games and lets you switch between them.' + CRLF +
-      'Each game remembers where you were, so it is safe to look.' + CRLF,
+      'Shows the chapters and lets you move between them.' + CRLF +
+      'Each one remembers where you were, so it is safe to look.' + CRLF,
     run: (_ctx, argv, io) => {
       const rest = argv.slice(1).join(' ').trim();
       if (rest.length === 0) {
-        const saved = savedAdventures(library.map((e) => e.adventure.id));
         for (const [index, { adventure }] of library.entries()) {
-          const here = adventure.id === current.adventure.id ? '  <- you are here' : '';
-          const mark = saved.has(adventure.id) ? ' [in progress]' : '';
-          io.out(`  ${index + 1}. ${adventure.title}${mark}${here}` + CRLF);
-          io.out(`     ${adventure.teaches}` + CRLF);
+          const here = adventure.id === current.adventure.id ? '>' : ' ';
+          io.out(`${here} ${index + 1}  ${adventure.title}` + CRLF);
         }
-        io.out(CRLF + '  games <number>   to open one' + CRLF);
         return 0;
       }
 
       const picked = chosen(library, rest);
       if (!picked) {
-        io.err(`games: no adventure called ${rest}` + CRLF);
+        io.err(`${name}: no chapter called ${rest}` + CRLF);
         return 1;
       }
       if (picked.adventure.id === current.adventure.id) {
-        io.out(`games: you are already in ${picked.adventure.title}.` + CRLF);
+        io.out(`${name}: you are already in ${picked.adventure.title}.` + CRLF);
         return 0;
       }
-      io.out(`games: opening ${picked.adventure.title}. This run is saved.` + CRLF);
+      io.out(`${name}: opening ${picked.adventure.title}.` + CRLF);
       // Persisted by the post-command autosave before the reload lands.
       open_(picked.adventure.id);
       return 0;
@@ -691,9 +685,17 @@ function refreshPrompt(): void {
  * gated on exactly one of those being pleasant.
  */
 function showChooser(): void {
-  // Wrap the chapter descriptions at the actual terminal width.
-  const saved = savedAdventures(library.map((e) => e.adventure.id));
-  for (const line of chooserLines(library, saved, view.columns)) {
+  /*
+   * The real width, not the fallback.
+   *
+   * `chooserLines` clips each blurb so it cannot wrap, and its default is the
+   * 34 columns of a portrait phone. Nothing was passing a width, so every
+   * blurb in the series was cut at 29 characters on every screen -- including
+   * a desktop showing seventy. Found by screenshotting the chooser, which is
+   * the only way it could have been: the unit test passed, because clipping
+   * to 29 is exactly what it asserts when it asks whether the lines fit.
+   */
+  for (const line of chooserLines(library, view.columns)) {
     write(line, 'system');
   }
 }
@@ -957,7 +959,6 @@ function shipSound(): AudioState {
 const SILENT: AudioState = { scene: 'silent', scrubber: false, monitor: false, breached: false, reserve: 1 };
 
 /** What the gauges read the last time anything was drawn, for the completion card. */
-let shownGauges: Gauge[] = [];
 
 /**
  * A room's opening phrase, waiting for the first gesture.
@@ -982,27 +983,24 @@ function wakeSound(): void {
 }
 
 /**
- * Open the act: its title, its phrase, and its first scene.
+ * Open the chapter: its title, which chapter it is, and its first scene.
  *
  * Every game but The Wreck opens on its name in block capitals -- The Wreck
  * has its own logo in its cold open, and a title card over a ship's alarm
  * would be a title card over the point. Then the people, and nothing after
- * them: no "NEXT:", no menu. The chip bar offers hint and objectives.
+ * them: no "NEXT:", no menu, and nothing about what the chapter teaches.
  */
 function openAct(): void {
   if (current.adventure.id !== 'wreck') {
-    view.writeArt(titleRows(current.adventure.title, current.adventure.teaches, view.columns), 'heading');
+    view.writeArt(titleRows(current.adventure.title, chapterName(current.adventure.number), view.columns), 'heading');
   }
   pendingMotif = SCENES[current.adventure.id];
   sayBeat(current.adventure.coldOpen(machine));
-  shownGauges = gaugesOf(readoutNow());
 }
 
 function playBeats(): void {
   let closed = false;
   const spoken: BeatLine[] = [];
-  const before = shownGauges;
-  shownGauges = gaugesOf(readoutNow());
   for (const objective of questbook.drainCompleted(machine)) {
     // The hull turning out to be open is the one piece of good news that is
     // also bad news, so it gets the alarm rather than the chime.
@@ -1023,21 +1021,6 @@ function playBeats(): void {
   const reaction = session.afterCommand?.() ?? [];
   if (reaction.length > 0 && !closed) sound.play('message');
   spoken.push(...reaction);
-
-  /*
-   * The moment, before the words.
-   *
-   * What the player just did to the place, read off the gauges -- "CREW
-   * unproven → 4 aboard" -- or, when no gauge moved, a quiet mark that
-   * something closed. The unprompted "NEXT:" that used to follow is gone: the
-   * board is one `objectives` away, and a checklist after every success is
-   * what made the series read like a course (Chris, 2026-10-20).
-   */
-  if (closed) {
-    const changes = gaugeChanges(before, shownGauges);
-    if (changes.length > 0) view.writeArt(changeRows(changes, view.columns), 'good');
-    else view.writeArt(ornament(view.columns), 'muted');
-  }
 
   if (spoken.length > 0) {
     sayBeat(spoken);
@@ -1279,7 +1262,14 @@ function suggestions(): string[] {
      * asserted in a test.
      */
     // And talk, where there is somebody to talk to.
-    const always = ['hint', 'objectives', ...(machine.shell.commands.has('talk') ? ['talk'] : [])];
+    // And, once the chapter has ended, the way to the next one: the ending
+    // no longer says "type games", so the bar has to.
+    const always = [
+      ...(actEnded ? ['chapters'] : []),
+      'hint',
+      'objectives',
+      ...(machine.shell.commands.has('talk') ? ['talk'] : []),
+    ];
 
     const here = listHere();
     const rest = ['ls', 'cat', 'cd', 'pwd', 'grep'];
@@ -1802,7 +1792,9 @@ machine.shell.commands.set('palette', paletteCommand());
 machine.shell.commands.set('sound', soundCommand());
 machine.shell.commands.set('crt', crtCommand());
 machine.shell.commands.set('newgame', newgameCommand());
-machine.shell.commands.set('games', gamesCommand());
+machine.shell.commands.set('chapters', chaptersCommand('chapters'));
+// The old name, for anyone whose fingers learned it.
+machine.shell.commands.set('games', chaptersCommand('games'));
 machine.shell.commands.set('font', fontCommand());
 refreshTube();
 refreshStatus();
@@ -1830,9 +1822,6 @@ document.addEventListener('visibilitychange', () => {
   else void sound.resume();
 });
 sound.setState(shipSound());
-// A restored run has gauges already on screen; a completion card on its first
-// command should compare against those, not against nothing.
-shownGauges = gaugesOf(readoutNow());
 
 if (choosing) {
   // A brand-new player picks first. The first adventure is already booted
@@ -1843,8 +1832,7 @@ if (choosing) {
   write('It was left where it is. Type  newgame  to start clean.', 'system');
   openAct();
 } else if (saved) {
-  write(`${current.adventure.title}: session restored.`, 'system');
-  write('Type:  objectives      other games:  games      start over:  newgame', 'system');
+  write(`${chapterName(current.adventure.number)}: ${current.adventure.title}.`, 'system');
 } else {
   writeLastPlayed(current.adventure.id);
   openAct();

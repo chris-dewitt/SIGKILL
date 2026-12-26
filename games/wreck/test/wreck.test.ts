@@ -45,8 +45,10 @@ describe('Act I content', () => {
     expect(machine.services.get('reactor')?.state).toBe('active');
   });
 
-  it('tells the player hints exist, in the cold open', () => {
-    expect(opening()).toContain('hint');
+  it('never names a help command in the cold open; ORACLE offers help in-world', () => {
+    const text = opening();
+    expect(text).not.toMatch(/\bhint\b/);
+    expect(text).toContain('Ask me');
   });
 });
 
@@ -387,7 +389,7 @@ describe('Act I can actually be finished', () => {
     expect(ending.length).toBeGreaterThan(10);
     const text = spoken(ending);
     expect(text).toContain('ORACLE:');
-    expect(text).toContain('ACT I COMPLETE');
+    expect(text).toContain('END OF CHAPTER ONE');
     // It closes on the thing the act was for: somebody is coming.
     expect(text).toContain('ELLEN MAY');
   });
@@ -440,7 +442,7 @@ describe('the ladder follows the player, not a script', () => {
   it('hides the reboot objective behind the one that keeps you alive', async () => {
     const { machine } = bootWreck();
     expect((await machine.exec('objectives')).stdout)
-      .toContain('locked until: Get the atmosphere scrubber running');
+      .not.toContain('Make the scrubber come back on its own');
     expect((await machine.exec('hint survive-a-reboot')).code).toBe(1);
   });
 
@@ -450,8 +452,8 @@ describe('the ladder follows the player, not a script', () => {
     await machine.exec('sudo systemctl start scrubber');
 
     const board = (await machine.exec('objectives')).stdout;
-    expect(board).toContain('[x] Get the atmosphere scrubber running');
-    expect(board).toContain('[ ] Make the scrubber come back on its own');
+    expect(board.slice(board.indexOf('-- Settled'))).toContain('Get the atmosphere scrubber running');
+    expect(board).toContain('> Make the scrubber come back on its own');
     expect((await machine.exec('hint')).stdout).toContain('not safe');
   });
 });
@@ -466,35 +468,35 @@ describe('the player can always tell what they are doing', () => {
     const { machine } = bootWreck();
     const board = (await machine.exec('objectives')).stdout;
     expect(board).toContain('Get the atmosphere scrubber running');
-    expect(board).not.toContain('[ ] atmosphere');
+    expect(board).not.toMatch(/^\s*>?\s*atmosphere$/m);
   });
 
   it('marks which one they are on', async () => {
     const { machine } = bootWreck();
     expect((await machine.exec('objectives')).stdout)
-      .toContain('> [ ] Get the atmosphere scrubber running');
+      .toContain('> Get the atmosphere scrubber running');
   });
 
   it('says what is in front of them right now, not just the destination', async () => {
     const { machine } = bootWreck();
-    expect((await machine.exec('objectives')).stdout).toContain('now: put O2_TARGET back');
+    expect((await machine.exec('objectives')).stdout).toContain('      put O2_TARGET back');
   });
 
   it('moves "now" to the next step within the same objective', async () => {
     const { machine } = bootWreck();
     await machine.exec("sed -i 's/^O2_TARGET=.*/O2_TARGET=21/' /etc/life_support.conf");
     const board = (await machine.exec('objectives')).stdout;
-    expect(board).toContain('now: start the scrubber');
-    expect(board).not.toContain('now: put O2_TARGET back');
+    expect(board).toContain('      start the scrubber');
+    expect(board).not.toContain('put O2_TARGET back');
   });
 
-  it('counts progress through the act', async () => {
+  it('keeps the side threads for the player to find', async () => {
     const { machine } = bootWreck();
-    // The spine only. Optional threads are listed and marked, never counted:
-    // a curious player must not be told they are behind for looking around.
+    // No count, and no side thread named before it is found: a list that
+    // says "(optional)" is a game talking about itself (Chris, 2026-12-20).
     const board = (await machine.exec('objectives')).stdout;
-    expect(board).toContain('0 of 7 done');
-    expect(board).toContain('(optional)');
+    expect(board).not.toMatch(/\d+ of \d+/);
+    expect(board).not.toContain('optional');
   });
 
   it('gives every step a label, or the board has nothing to say', () => {
@@ -502,15 +504,15 @@ describe('the player can always tell what they are doing', () => {
       for (const step of objective.steps) {
         expect(step.label, `${objective.id}/${step.id}`).toBeTruthy();
         expect((step.label ?? '').length, `${objective.id}/${step.id}`).toBeGreaterThan(8);
-        // A label is a phrase, not a sentence: it sits after "now:".
+        // A label is a phrase, not a sentence: it sits under the title.
         expect(step.label ?? '', `${objective.id}/${step.id}`).not.toMatch(/\.$/);
       }
     }
   });
 
-  it('offers the way out of being stuck every time the board is drawn', async () => {
+  it('never tells the player to type a command', async () => {
     const { machine } = bootWreck();
-    expect((await machine.exec('objectives')).stdout).toContain('hint');
+    expect((await machine.exec('objectives')).stdout).not.toMatch(/type:?\s/i);
   });
 });
 
@@ -758,10 +760,8 @@ describe('every required command is discoverable without the hint system', () =>
     return all;
   }
 
-  it('the cold open teaches man before it offers hint', () => {
-    const text = opening();
-    expect(text).toContain('man ');
-    expect(text.indexOf('man ')).toBeLessThan(text.indexOf('hint'));
+  it('the cold open teaches man', () => {
+    expect(opening()).toContain('man ');
   });
 
   it('the note sends the player to the manual, not to the daemon', async () => {
@@ -858,7 +858,7 @@ describe('the board and the hint command agree on names', () => {
   it('suggests real titles when the name is wrong', async () => {
     const { machine } = bootWreck();
     const r = await machine.exec('hint whatever');
-    expect(r.stderr).toContain('Get the atmosphere scrubber running');
+    expect(r.stdout).toContain('Get the atmosphere scrubber running');
   });
 });
 

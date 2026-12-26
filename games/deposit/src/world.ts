@@ -279,8 +279,7 @@ export function epilogue(world?: World): BeatLine[] {
     ] : ['LUNA: Your matter is still on vault01. The tribunal will get to it when it sits.']),
     ...(done('where-she-cannot-go') ? ['LUNA: Thank you for coming back to tell me.'] : []),
     'PELL: Upstairs are three deliveries that all swear they are the same delivery. Start there tomorrow.',
-    '', '  THE DEPOSIT — COMPLETE',
-    '  Keep exploring, or type games for The Pipeline.', '',
+    '', '  END OF CHAPTER FIVE', '',
   ];
 }
 

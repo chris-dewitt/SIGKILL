@@ -181,8 +181,6 @@ export function bootPipeline() {
     'Canonical output: id,time,claim,units. No header. One row per event.',
     'Repeated ids in these batches carry the same payload. Conflicting revisions would need a revision policy, not sort -u.',
     '\nThe names the intake desk reads, step by step: cat ~/DESK',
-    '\nUseful: man grep, man cut, man sort, man uniq, man chmod. Editors: nano or vi.',
-    'objectives shows the work. hint gives working commands. talk when you need company.',
   ].join('\n')+'\n', ROOT_USER);
   fs.writeText('/home/dewitt/DESK', [
     'WORK FILES — the intake desk reads these names\n',
