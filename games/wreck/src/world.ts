@@ -476,7 +476,7 @@ export function coldOpen(m: Machine): BeatLine[] {
     "ORACLE: The ship believes nobody is aboard. Its systems are behaving accordingly.",
     "ORACLE: I can read the damage. You can change it.",
     "ORACLE: Vasquez left a note. Start with: ls, then cat README.",
-    "ORACLE: man explains a command. hint helps with the current repair. Neither costs you anything.",
+    "ORACLE: man will explain any command aboard. Ask me when a repair stops making sense.",
     "",
   ];
 }
@@ -502,8 +502,7 @@ export function epilogue(m: Machine): BeatLine[] {
       'LUNA: This was a good place, Doc. Tell someone when we get there.',
       'LUNA: You will have to explain me to the tow operator. I intend to be no help.',
     ] : []),
-    '', '  ACT I COMPLETE -- THE WRECK',
-    '  Keep exploring, or type games for The Archive.', '',
+    '', '  END OF CHAPTER ONE', '',
   ];
 }
 

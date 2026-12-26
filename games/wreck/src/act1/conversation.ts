@@ -33,8 +33,8 @@ function adapter(ctx: ShellContext): string[] {
 export function conversationCommands(): CommandSpec[] {
   return [{
     name: 'luna', summary: 'talk with LUNA about the crew and their projects',
-    manual: 'luna [topic | question | known project path]\n\nAuthored local conversations. Topics: projects, adapter, adapter hint, shoe, enough, vasquez, guitar, joke, incident. Quote punctuation: luna "what do you know about Vasquez?"\nNo network or general-purpose chat model. Project replies inspect files using your permissions. Output can be redirected to your own notes.',
-    plain: 'Talk to LUNA when she is awake. Try luna projects or luna "tell me a joke". She can discuss the crew and check the Adapter report. Use luna adapter hint if stuck. She will say when she does not know. These conversations stay inside the game.',
+    manual: 'luna [topic | question | known project path]\n\nTalk to LUNA. Topics: projects, adapter, adapter hint, shoe, enough, vasquez, guitar, joke, incident. Quote punctuation: luna "what do you know about Vasquez?"\nProject replies inspect files using your permissions. Output can be redirected to your own notes.',
+    plain: 'Talk to LUNA when she is awake. Try luna projects or luna "tell me a joke". She can discuss the crew and check the Adapter report. Use luna adapter hint if stuck. She will say when she does not know.',
     run: (ctx, argv, io) => {
       if (!lunaAwake(ctx)) {
         io.out('luna: no console connection. She must be running to answer.\n');

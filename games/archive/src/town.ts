@@ -73,8 +73,6 @@ export function seedTown(vfs: Vfs): void {
     '',
     '       cat /srv/archive/schema.sql',
     '',
-    'Stuck? Type  hint. It costs nothing.',
-    '',
     '                                                    -- S. Merrick, claims',
     '',
   ], { uid: CREW.dewitt, mode: 0o644 });

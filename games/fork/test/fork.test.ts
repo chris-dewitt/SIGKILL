@@ -245,7 +245,7 @@ describe('the ending', () => {
     expect(ending).toContain(key.widened!.slice(0, 7));
     expect(ending).toContain(key.firstRestrictedRead!.slice(0, 7));
     expect(ending).toContain(key.merge!.slice(0, 7));
-    expect(ending).toContain('THE FORK — COMPLETE');
+    expect(ending).toContain('END OF CHAPTER FOUR');
     expect(ending).toMatch(/documented sequence/i);
   });
 

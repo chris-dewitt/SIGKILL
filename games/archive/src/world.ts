@@ -187,7 +187,7 @@ export function coldOpen(machine: Machine): BeatLine[] {
     "MERRICK: The manifest has no box for survivors. I need a certification number.",
     "MERRICK: ... Take your time.",
     "MERRICK: Terminal four. cat README. I will deal with the queue.",
-    "MERRICK: hint if you need me. I am not paying for this terminal.",
+    "MERRICK: I am not paying for this terminal, so do not get comfortable.",
   ];
 }
 
@@ -213,7 +213,6 @@ export function epilogue(machine: Machine): BeatLine[] {
       ? ['MERRICK: And take that card to the tug. Two of her drafts are enough for one week.']
       : ["MERRICK: The card in your bag. The reader here will not take it. Hollis's galley is not a public terminal."]),
     'MERRICK: Hollis has a berth for you. Eat something before you argue with anyone else.',
-    '', '  THE ARCHIVE — COMPLETE',
-    '  Keep exploring, or type games for The Harness.', '',
+    '', '  END OF CHAPTER TWO', '',
   ];
 }

@@ -227,67 +227,68 @@ describe('the commands', () => {
 
   /*
    * The board shows titles rather than ids, because an id is a name for the
-   * content and a title is a name for what the player is doing. Ids survive
-   * only where they are the thing you would type -- `hint <id>`, and the
-   * blocker line.
+   * content and a title is a name for what the player is doing.
    */
   it('prints the board in the player\'s words, not the content\'s', async () => {
     const { m } = boot();
     const r = await m.exec('objectives');
+    expect(r.stdout).toContain('-- Open');
     expect(r.stdout).toContain('Open the door');
-    expect(r.stdout).toContain('Walk out');
-    expect(r.stdout).toContain('[ ] Open the door');
-    expect(r.stdout).toContain('[-] Walk out');
-    expect(r.stdout).toContain('No hints taken.');
+    expect(r.stdout).not.toMatch(/^\s*>?\s*door$/m);
   });
 
-  it('names what is blocking a locked objective, by its title', async () => {
+  /*
+   * Not one ounce of meta (Chris, 2026-12-20): no count, no checkbox, no
+   * tally of hints taken, and no line telling the player to type a command.
+   */
+  it('reads like somebody\'s own list, not a game\'s progress screen', async () => {
+    const { m } = boot();
+    await m.exec('hint');
+    const r = (await m.exec('objectives')).stdout;
+    expect(r).not.toMatch(/\d+ of \d+/);
+    expect(r).not.toMatch(/\[[ x-]\]/);
+    expect(r).not.toMatch(/hints? taken/i);
+    expect(r).not.toMatch(/type:?\s+hint/i);
+    expect(r).not.toContain('optional');
+  });
+
+  it('leaves off what the story has not raised yet', async () => {
     const { m } = boot();
     const board = (await m.exec('objectives')).stdout;
-    expect(board).toContain('locked until: Open the door');
-    // `door` is what the content calls it; the player never had to read that.
-    expect(board).not.toContain('locked until: door');
+    expect(board).not.toContain('Walk out');
+    await m.exec('touch /key');
+    await m.exec('touch /open');
+    expect((await m.exec('objectives')).stdout).toContain('Walk out');
   });
 
   it('marks which objective the player is actually on', async () => {
     const { m } = boot();
     const r = await m.exec('objectives');
-    expect(r.stdout).toContain('> [ ] Open the door');
-    expect(r.stdout).not.toContain('> [-] Walk out');
+    expect(r.stdout).toContain('> Open the door');
+    expect(r.stdout).not.toContain('> Walk out');
   });
 
   it('says what is in front of them right now, not just where they are going', async () => {
     const { m } = boot();
-    expect((await m.exec('objectives')).stdout).toContain('now: find the key');
+    expect((await m.exec('objectives')).stdout).toContain('      find the key');
   });
 
-  it('counts progress', async () => {
-    const { m } = boot();
-    expect((await m.exec('objectives')).stdout).toContain('0 of 2 done');
-    await m.exec('touch /key');
-    await m.exec('touch /open');
-    expect((await m.exec('objectives')).stdout).toContain('1 of 2 done');
-  });
-
-  it('moves the marker along as objectives close', async () => {
+  it('moves the marker along as objectives close, and files the closed one', async () => {
     const { m } = boot();
     await m.exec('touch /key');
     await m.exec('touch /open');
-    const r = await m.exec('objectives');
-    expect(r.stdout).toContain('[x] Open the door');
-    expect(r.stdout).toContain('> [ ] Walk out');
+    const r = (await m.exec('objectives')).stdout;
+    expect(r).toContain('> Walk out');
+    expect(r.indexOf('-- Settled')).toBeGreaterThan(r.indexOf('Walk out'));
+    expect(r.slice(r.indexOf('-- Settled'))).toContain('Open the door');
   });
 
-  it('offers the way out of being stuck, every time it is asked', async () => {
-    const { m } = boot();
-    expect((await m.exec('objectives')).stdout).toContain('hint');
-  });
-
-  it('stops offering hints once there is nothing left', async () => {
+  it('has nothing open once everything is settled', async () => {
     const { m } = boot();
     for (const c of ['touch /key', 'touch /open', 'touch /gone']) await m.exec(c);
-    const r = await m.exec('objectives');
-    expect(r.stdout).toContain('Everything on the board is done.');
+    const r = (await m.exec('objectives')).stdout;
+    expect(r).not.toContain('-- Open');
+    expect(r).toContain('-- Settled');
   });
 
   it('speaks the hint in the adventure voice', async () => {
@@ -304,11 +305,18 @@ describe('the commands', () => {
     expect(r.stdout).toContain('a file is a thing you can create');
   });
 
-  it('errors on an unknown objective rather than staying silent', async () => {
+  it('answers an unknown name in the speaker\'s voice rather than staying silent', async () => {
     const { m } = boot();
     const r = await m.exec('hint nope');
     expect(r.code).toBe(1);
-    expect(r.stderr).toContain("no objective called 'nope'");
+    expect(r.stdout).toContain("ORACLE: I don't know what you mean by 'nope'.");
+  });
+
+  it('does not tell the player how to use the hint system', async () => {
+    const { m } = boot();
+    let r = await m.exec('hint');
+    for (let i = 0; i < 6; i++) r = await m.exec('hint');
+    expect(r.stdout).not.toMatch(/type `?hint`?|whole hint/i);
   });
 
   // Content that hints at a state no step claims would otherwise print
@@ -367,18 +375,18 @@ describe('asking about a particular objective', () => {
     expect((await m.exec('hint door')).code).toBe(0);
   });
 
-  it('still respects locks when asked by title', async () => {
+  it('still respects locks when asked by title, and says what comes first', async () => {
     const { m } = boot();
     const r = await m.exec('hint Walk out');
     expect(r.code).toBe(1);
-    expect(r.stderr).toContain('waiting on');
+    expect(r.stdout).toContain('ORACLE: Not that one yet. First: Open the door.');
   });
 
   it('names what is addressable when the name is wrong', async () => {
     const { m } = boot();
     const r = await m.exec('hint nonsense');
-    expect(r.stderr).toContain('hint Open the door');
-    expect(r.stderr).toContain('Or just:  hint');
+    expect(r.stdout).toContain('What is still open:');
+    expect(r.stdout).toContain('  Open the door');
   });
 
   it('falls back to the current objective for an empty argument', async () => {

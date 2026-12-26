@@ -110,7 +110,7 @@ export function coldOpen(): BeatLine[] {
     "LUNA: Four days in a pocket, Doc. I have opinions about the fridge.",
     "LUNA: First: Kerr wants your program, tests, and the same answer twice.",
     "LUNA: Start with cat HEARING, then cat /srv/recovery/nav7/README. Your files are in carried/.",
-    "LUNA: hint if you need me. talk if you just want to talk. Check me if I sound certain.",
+    "LUNA: I am here if you need me. Check me if I sound certain.",
   ];
 }
 
@@ -135,8 +135,7 @@ export function epilogue(world?: World): BeatLine[] {
     'KERR: Be careful who you give the theory to, Mr DeWitt.',
     ...(named ? ['LUNA: It had root for eleven minutes. Kerr did not ask what used it. I am glad you did.'] : []),
     'HOLLIS: Supper. Both of you. The small one can complain about the fridge.',
-    '', '  THE HARNESS — COMPLETE',
-    '  Keep exploring, or type games for The Fork.', '',
+    '', '  END OF CHAPTER THREE', '',
   ];
 }
 

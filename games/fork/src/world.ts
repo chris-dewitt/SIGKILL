@@ -172,8 +172,7 @@ export function epilogue(world?: World): BeatLine[] {
       'LUNA: Her last change asked me to argue with her.',
       'LUNA: I wish I could tell her I read it.',
     ] : []),
-    '', '  THE FORK — COMPLETE',
-    '  Keep exploring, or type games for The Deposit.', '',
+    '', '  END OF CHAPTER FOUR', '',
   ];
 }
 

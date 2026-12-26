@@ -48,17 +48,14 @@ export function questCommands(book: Questbook, opts: QuestCommandOptions = {}): 
   return [
     {
       name: 'objectives',
-      summary: 'list what still needs doing',
+      summary: 'what is still open, and what is settled',
       manual:
         'objectives\n\n' +
-        'Print the current objectives and their state. [x] is done, [ ] is\n' +
-        'open, and a locked objective names what it is waiting on.\n' +
-        'Ask for help on one with: hint <id>',
+        'Print what is still open and what is settled. The one in hand is\n' +
+        'marked with >.',
       plain:
-        'Shows what you are trying to do right now.\n' +
-        '  [x] means finished\n' +
-        '  [ ] means still open\n' +
-        'Stuck on one? Type: hint',
+        'Shows what is still open, and what you have already settled.\n' +
+        'The one in front of you is marked with >.',
       run: (ctx, _argv, io) => {
         book.track = ctx.track;
         io.out(board(book, ctx));
@@ -96,34 +93,30 @@ export function questCommands(book: Questbook, opts: QuestCommandOptions = {}): 
           case 'hint':
             io.out(say(outcome.lines));
             io.out(aside(ctx));
-            if (outcome.last && !outcome.repeated) {
-              io.out(`\n(That is the whole hint. Type \`hint\` again to re-read it.)\n`);
-            }
             return 0;
 
           case 'all-done':
             io.out(say(['Nothing left that I know of. Whatever comes next, we find together.']));
             return 0;
 
-          case 'locked':
-            io.err(`hint: ${outcome.objective.id} is waiting on: ${outcome.blockedBy.join(', ')}\n`);
+          case 'locked': {
+            const titles = new Map(book.objectives.map((o) => [o.id, o.title]));
+            const first = outcome.blockedBy.map((id) => titles.get(id) ?? id).join(', and ');
+            io.out(say([`Not that one yet. First: ${first}.`]));
             return 1;
+          }
 
           case 'unknown': {
-            // Name what *is* addressable. Sending somebody back to a screen
-            // and making them guess the format again is how a help command
-            // becomes another dead end.
+            // In the speaker's voice, and still naming what *can* be asked
+            // about: a help command that only says no is another dead end.
             const open = book.objectives
-              .filter((o) => !o.done(ctx))
-              .map((o) => `  hint ${o.title}`);
-            io.err(
-              [
-                `hint: no objective called '${outcome.id}'`,
-                ...(open.length > 0 ? ['', 'Try one of:', ...open] : []),
-                '',
-                'Or just:  hint',
-                '',
-              ].join('\n'),
+              .filter((o) => !o.done(ctx) && !o.optional)
+              .map((o) => `  ${o.title}`);
+            io.out(
+              say([
+                `I don't know what you mean by '${outcome.id}'.`,
+                ...(open.length > 0 ? ['What is still open:'] : []),
+              ]) + (open.length > 0 ? open.join('\n') + '\n' : ''),
             );
             return 1;
           }
@@ -143,79 +136,43 @@ export function questCommands(book: Questbook, opts: QuestCommandOptions = {}): 
 }
 
 /**
- * The objectives board.
+ * What is open and what is settled.
+ *
+ * Written like somebody's own list rather than a game's progress screen:
+ * no count, no tally of hints taken, no "stuck? type hint" (Chris,
+ * 2026-12-20: not one ounce of meta). And nothing the story has not raised
+ * yet: an objective still waiting on another is left off, because listing
+ * the whole chapter ahead of time is a spoiler and a syllabus. A side
+ * thread appears once it is settled, because by then the player found it.
  *
  * Deliberately not boxed. A frame would have to fit the narrowest phone, and
- * an objective's title does not -- so the box would clip the very words it is
- * drawn around. Plain wrapped lines with a strong left edge survive any width,
- * and the colouring rules pick out the marks and the commands for free.
- *
- * Three things a player needs, in this order: how far through am I, what is in
- * front of me right now, and what do I type if I am stuck.
+ * an objective's title does not. Plain wrapped lines with a strong left edge
+ * survive any width.
  */
 export function board(book: Questbook, world: World): string {
-  const rows = book.status(world);
-  if (rows.length === 0) return 'Nothing on the board.\n';
+  const rows = book
+    .status(world)
+    .filter((row) => row.done || (!row.optional && row.blockedBy.length === 0));
+  if (rows.length === 0) return 'Nothing open.\n';
 
-  const titles = new Map(book.objectives.map((o) => [o.id, o.title]));
-  // The count is the act's spine only. Counting the side threads in it would
-  // tell a curious player they are behind for having looked around, and tell
-  // an incurious one they failed -- neither is true.
-  const spine = rows.filter((row) => !row.optional);
-  const done = spine.filter((row) => row.done).length;
   const current = book.current(world);
-  const lines: string[] = ['', `-- OBJECTIVES ------------ ${done} of ${spine.length} done`, ''];
+  const open = rows.filter((row) => !row.done);
+  const settled = rows.filter((row) => row.done);
+  const lines: string[] = [''];
 
-  for (const row of rows) {
+  if (open.length > 0) lines.push('-- Open', '');
+  for (const row of open) {
     const here = row.id === current?.id;
-    const mark = row.done ? '[x]' : row.blockedBy.length > 0 ? '[-]' : '[ ]';
-    // One character of left margin carries the whole "you are here" signal,
-    // and survives being wrapped onto a narrow screen.
-    const tail = row.optional && !row.done ? '   (optional)' : '';
-    lines.push(`${here ? '>' : ' '} ${mark} ${row.title}${tail}`);
-
-    if (row.blockedBy.length > 0) {
-      // Named by title, not id. `atmosphere` is what the content calls it;
-      // "Get the atmosphere scrubber running" is what the player just read.
-      const blockers = row.blockedBy.map((id) => titles.get(id) ?? id);
-      lines.push(`      locked until: ${blockers.join(', ')}`);
-      continue;
-    }
+    lines.push(`${here ? '>' : ' '} ${row.title}`);
     if (!here || current === undefined) continue;
-
     const step = book.step(world, current);
-    if (step?.label !== undefined) lines.push(`      now: ${step.label}`);
+    if (step?.label !== undefined) lines.push(`      ${step.label}`);
   }
 
-  const taken = book.hintsTaken;
-  lines.push(
-    '',
-    current === undefined
-      ? 'Everything on the board is done.'
-      : 'Stuck on this one? Type:  hint',
-    taken === 0 ? 'No hints taken.' : `${taken} hint${taken === 1 ? '' : 's'} taken.`,
-    '',
-  );
+  if (settled.length > 0) {
+    lines.push(...(open.length > 0 ? [''] : []), '-- Settled', '');
+    for (const row of settled) lines.push(`  ${row.title}`);
+  }
+  lines.push('');
   return lines.join('\n');
-}
-
-/**
- * One line naming what the player is on, for the host to print unprompted.
- *
- * A board the player has to know to ask for is a board most players never see.
- * This is the nudge that goes out after the opening and after every objective
- * closes, so the next thing to do is always the last thing on screen.
- */
-export function whatNow(book: Questbook, world: World): string[] {
-  const current = book.current(world);
-  if (current === undefined) return [];
-
-  const step = book.step(world, current);
-  return [
-    '',
-    `NEXT: ${current.title}`,
-    ...(step?.label !== undefined ? [`      ${step.label}`] : []),
-    '      stuck? type:  hint      the whole board:  objectives',
-    '',
-  ];
 }

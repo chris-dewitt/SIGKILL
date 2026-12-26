@@ -244,9 +244,6 @@ export function seedOffice(vfs: Vfs, user: User): void {
       '',
       'Try:  cd /srv/deposit/nav7-research  &&  git log --oneline',
       '',
-      'Type  objectives  for what you are trying to establish.',
-      'Type  hint  when you are stuck. It escalates.',
-      '',
     ),
     user,
   );

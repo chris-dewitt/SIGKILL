@@ -56,18 +56,38 @@ by default.
 - **No price** until the product is ready. The store account, signing key and
   listing wait until then too.
 
-These change the work rather than the code, and nothing has been reworked for
-them yet. Two follow from them and need care before anyone starts: the
-player-facing words "game", "games", the chooser and the per-game save slots
-now describe chapters; and "meta" has to be pinned down against what exists
--- `hint`, `objectives`, title cards, the chip bar's offers, completion cards
--- before any of it is cut. Ask Chris which of those count.
+**The meta pass is done** (the PR after #61). Chris left the line to the
+agent ("you know exactly what it means"), so it was drawn here: meta is
+anything that speaks from outside the fiction. Cut:
+
+- the objectives board's counts, checkboxes, hint tally and "type hint" line.
+  The board now lists only what is open and unlocked, then what is settled. A
+  locked objective is not shown, because naming it spoils the chapter.
+- every in-world file or character telling the player to type `hint`,
+  `objectives` or `games`. ORACLE now says "Ask me when a repair stops making
+  sense" and leaves the command to the chip bar.
+- completion cards and their gauges, the chooser's "teaches" line and
+  "[in progress]", "ACT I COMPLETE" and "Thank you for playing". Endings read
+  `END OF CHAPTER ONE` ... `SIX`, and the last reads `THE END`.
+- `hint` answering an unknown or locked name with an error on stderr. It now
+  answers on stdout, in ORACLE's voice.
+
+Kept, because a player cannot do without them: the `hint` and `objectives`
+commands and their chips, the title card (now captioned "Chapter One"...),
+the chooser's "Type 1-7 to begin.", the settings commands, and `games` as an
+alias of the new `chapters`. Tests hold the line:
+`apps/terminal/test/library.test.ts` fails if a cold open or epilogue names a
+help command, or an ending says "complete" or "type". Carrying `~` between
+chapters was raised and dropped.
+
+**Not done: the prose pass.** Cutting meta was mechanical. Reading all seven
+chapters against "not AI slop" -- structure, conflict, mystery, characters --
+is the real work, and nobody has started it.
 
 **Waiting on Chris:**
 
 1. Play the finale and the tap input on a phone, and say what is weak.
-2. Which existing pieces count as meta (above).
-3. The beat-sheet calls still open: `GAME6_BEATS.md` §8, `GAME5_BEATS.md` §9,
+2. The beat-sheet calls still open: `GAME6_BEATS.md` §8, `GAME5_BEATS.md` §9,
    `GAME4_BEATS.md` §8, `GAME3_BEATS.md` §9, `GAME2_BEATS.md` §11/§12, and
    whether the finale's optional threads (`FINALE_BEATS.md` §8) are wanted.
 
