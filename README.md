@@ -1,10 +1,10 @@
-# SIGKILL
+# Zero Souls Aboard
 
-> *Signal 9. You cannot catch it, you cannot block it, and it does not wait for you to save your work.*
+> *The ship counts zero. You count one. LUNA counts two.*
 
-A series of terminal survival adventures that teach real backend and ML
-infrastructure engineering — Linux, Python, SQL, Git, distributed systems, and
-the machinery underneath large language models.
+One terminal survival adventure in seven chapters. Keep the ship alive with
+Linux, SQL, Python and Git. Follow its trail through distributed systems
+and the machinery behind AI.
 
 Phone-first. Fully offline. **No ads, no accounts, no telemetry.**
 
@@ -17,10 +17,9 @@ Everything you type is real: a real shell parser, real POSIX permissions, a real
 Python interpreter, a real SQLite database, real Git history. The commands you
 learn are the abilities that open the next door.
 
-Seven of these, each a different disaster, each several pillars of the craft.
-The series is finite on purpose, and it ends.
+## Seven chapters
 
-| # | Title | Teaches |
+| # | Chapter | Teaches |
 |---|-------|---------|
 | 01 | **The Wreck** | Linux & bash — filesystem, permissions, processes, pipes, logs, cron, SSH |
 | 02 | **The Archive** | SQL & data — queries, joins, indexes, transactions, schema design |
@@ -28,15 +27,11 @@ The series is finite on purpose, and it ends.
 | 04 | **The Fork** | Git — history, branches, blame, and what people decided |
 | 05 | **The Deposit** | Operations, networking & SRE — four machines, systemd, and a health check that has lied for a month |
 | 06 | **The Pipeline** | Data engineering & distributed systems — validation, deduplication, replay, late arrivals, reconciliation |
-| 07 | **The Containment** | AI — making a model, base rates, leakage, validation, then agents, tools and prompt injection. **The last game**, and the finale: v43 is contained |
+| 07 | **The Containment** | AI — making a model, base rates, leakage, validation, then agents, tools and prompt injection |
 
-All seven are playable. Several teach more than one subject, on purpose: the
-back half of an older fourteen-game plan was folded into the games that were
-already half teaching it. [docs/PLAN.md](docs/PLAN.md) has the mapping.
-
-Every adventure ships two tracks over the same puzzles: **Cadet** for players who
-have never opened a terminal, **Operator** for players who have and want the
-real thing.
+All seven chapters are playable. The same puzzles have two tracks. Choose
+**Cadet** if you’ve never opened a terminal or **Operator** if you know your
+way around one. See [the development plan](docs/PLAN.md) for the curriculum.
 
 ---
 
@@ -61,7 +56,7 @@ pnpm build        # production bundle
 
 ## The Machine
 
-Every one of the seven games runs on one deterministic virtual computer.
+Each chapter runs on a deterministic virtual computer.
 
 ```
 packages/machine/    VFS, shell parser, coreutils, virtual clock
@@ -69,7 +64,7 @@ packages/crt/        Phosphor renderer
 packages/quest/      Objectives and hint ladders
 packages/editor/     vi and nano
 apps/terminal/       Playable terminal; becomes the Capacitor app
-games/wreck/         Adventure 1 content
+games/wreck/         Chapter 1 content
 ```
 
 What is in and tested today:

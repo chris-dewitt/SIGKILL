@@ -206,15 +206,10 @@ test.describe('the ship is audible from the first keystroke', () => {
 });
 
 test.describe('the series chooser', () => {
-  /*
-   * The screen a first-time player actually sees.
-   *
-   * Three games exist and for a long time the app could only open one, so this
-   * is the test that the other two are reachable at all -- the rest of the
-   * suite deliberately skips past it.
-   */
-  test('a new browser is offered all three, and can open the first', async ({ page }) => {
+  test('opens at the title and the first chapter on a new phone', async ({ page }) => {
     await page.goto('/');
+    await expect(page).toHaveTitle('Zero Souls Aboard');
+    await expect(page.locator('#scroll-thumb')).toHaveCSS('top', '0px');
     // The scrollback is a canvas, so the list is not queryable. What is
     // queryable is that the input is waiting and no game has started: the
     // status rows carry no objective yet.
@@ -224,6 +219,7 @@ test.describe('the series chooser', () => {
     // The Wreck opens at home, so the prompt shows the home directory.
     await expect(page.locator('#prompt')).toContainText('~');
     await expect(page.locator('[aria-label="Ship status"]')).toContainText('AIR');
+    await expect(page.locator('#scroll-thumb')).not.toHaveCSS('top', '0px');
   });
 
   test('a number that is not on the list is refused, not guessed at', async ({ page }) => {

@@ -167,7 +167,8 @@ export function epilogue(world?: World): BeatLine[] {
     'LUNA: Berth seventeen. Doc, can we go aboard? Hollis says somebody left a light on in the galley.',
     '',
     '  THE CONTAINMENT — COMPLETE',
-    '  SIGKILL: seven games, and that is all of them. Thank you for playing.',
+    '  ZERO SOULS ABOARD',
+    '  Thank you for playing.',
     '  Type games to go back to any of the seven.',
     '',
   ];

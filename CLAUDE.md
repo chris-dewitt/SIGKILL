@@ -1,4 +1,4 @@
-# SIGKILL — agent pointer
+# Zero Souls Aboard — agent pointer
 
 Read this, then the architecture doc, then the code.
 
@@ -21,11 +21,14 @@ Read this, then the architecture doc, then the code.
 
 ## What this is
 
-Seven terminal survival adventures that teach real backend and ML
-infrastructure engineering. Phone-first, offline, no ads, no accounts, no
+One terminal survival adventure in seven chapters that teaches backend and
+ML infrastructure engineering. Phone-first, offline, no ads, no accounts, no
 telemetry.
 
-Every game runs on one deterministic virtual computer — **the Machine**
+Use **Zero Souls Aboard** in player-facing text. Keep the `SIGKILL` repository,
+`@sigkill` workspace, Android ID, save keys and Unix signal names stable.
+
+Every chapter runs on one deterministic virtual computer — **the Machine**
 (`packages/machine`). That package is the whole investment. Treat it
 accordingly.
 

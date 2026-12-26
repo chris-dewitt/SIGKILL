@@ -1,4 +1,9 @@
-# SIGKILL — handoff
+# Zero Souls Aboard — handoff
+
+**Title decision, 2026-12-20.** The game is **Zero Souls Aboard**, one story
+in seven chapters. Use `ZERO SOULS ABOARD` on the terminal. The GitHub repo
+stays `SIGKILL`. Keep `@sigkill`, `org.chrisdewitt.sigkill`, existing save
+keys and legacy paths for compatibility. The Unix signal is still `SIGKILL`.
 
 ## State of play, 2026-12-20
 
@@ -943,7 +948,7 @@ three.
 6. **Never proxy a player's API key through a server we run.** The finale ships
    a bundled on-device model via Play Asset Delivery instead.
 7. **Commit as Chris** (`Chris-dewitt` / `chnodewi@unc.edu`), never as Claude.
-   SIGKILL's history does carry `Co-Authored-By: Claude ...` trailers;
+   The repository's history does carry `Co-Authored-By: Claude ...` trailers;
    Dead Drift's `CLAUDE.md` forbids them. Follow each repo's own rule.
 
 ---
