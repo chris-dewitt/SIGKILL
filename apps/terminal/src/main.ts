@@ -12,7 +12,6 @@ import {
   clearSave,
   readLastPlayed,
   readSave,
-  savedAdventures,
   writeLastPlayed,
   writeSave,
 } from './save.js';
@@ -749,6 +748,9 @@ async function submit(raw: string): Promise<void> {
    * chooser exists.
    */
   if (choosing) {
+    // Follow the selection or error message after browsing the chapter list.
+    scrollToEnd();
+    requestAnimationFrame(refreshScrollRail);
     const picked = chosen(library, command);
     if (!picked) {
       write(`Not one of them. Type 1-${library.length}.`, 'err');
@@ -1840,10 +1842,12 @@ buildSymbolRow();
 refreshChips();
 scrollToEnd();
 refreshScrollRail();
-// Again after the first frame: the view measures its grid from a
-// ResizeObserver, so the rail drawn during boot is sized off a guess and sits
-// in the wrong place until something else happens to refresh it.
-requestAnimationFrame(() => refreshScrollRail());
+// Size the rail against the measured grid. A new player should see the title
+// and chapter one first, even when the list fills several phone screens.
+requestAnimationFrame(() => {
+  if (choosing) view.scrollBy(view.scrollMax);
+  refreshScrollRail();
+});
 input.focus();
 
 // Exported for the console during development.

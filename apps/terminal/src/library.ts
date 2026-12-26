@@ -146,14 +146,15 @@ export const entry = (id: string): Entry | undefined =>
  * open a browser to find out -- the same reason `statusRows` is pure.
  */
 export function chooserLines(entries: readonly Entry[], cols = 34): string[] {
-  const lines: string[] = ['', '  SIGKILL', ''];
+  const prompt = entries.length === 1 ? '  Type 1 to begin.' : `  Type 1-${entries.length} to begin.`;
+  const lines: string[] = ['', '  ZERO SOULS ABOARD', prompt, ''];
   for (const [index, { adventure }] of entries.entries()) {
     lines.push(`  ${index + 1}  ${adventure.title}`);
     for (const line of wrap(adventure.blurb.join(' '), Math.max(10, cols - 5))) lines.push(`     ${line}`);
     lines.push('');
   }
-  lines.push(entries.length === 1 ? '  Type 1 to begin.' : `  Type 1-${entries.length} to begin.`);
-  lines.push('');
+  // The chapter list spans several phone screens. Keep the prompt at both ends.
+  lines.push(prompt, '');
   return lines;
 }
 

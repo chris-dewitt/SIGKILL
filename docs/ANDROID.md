@@ -1,6 +1,6 @@
 # Android
 
-SIGKILL wraps in Capacitor. The web app is the game; Android is a container
+Zero Souls Aboard uses Capacitor. The web app is the game; Android is a container
 around it.
 
 This file is the toolchain. For getting a build in front of a player — the LAN

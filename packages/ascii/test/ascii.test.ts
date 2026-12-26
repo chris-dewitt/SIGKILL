@@ -296,19 +296,19 @@ describe('the glyph vocabulary', () => {
 
 describe('the block font', () => {
   it('is five rows, whatever the word', () => {
-    for (const word of ['A', 'SIGKILL', 'NAV-7', '']) {
+    for (const word of ['A', 'ABOARD', 'NAV-7', '']) {
       expect(blockWord(word), `"${word}"`).toHaveLength(FONT_ROWS);
     }
   });
 
   it('predicts its own width before rendering', () => {
-    for (const word of ['A', 'AB', 'SIGKILL', 'NAV-7']) {
+    for (const word of ['A', 'AB', 'ABOARD', 'NAV-7']) {
       expect(width(blockWord(word)), word).toBeLessThanOrEqual(blockWidth(word));
     }
   });
 
-  it('fits the game title inside the safe width', () => {
-    expect(blockWidth('SIGKILL')).toBeLessThanOrEqual(SAFE_COLS);
+  it('fits the block lettering of the title inside the safe width', () => {
+    expect(blockWidth('ZERO')).toBeLessThanOrEqual(SAFE_COLS);
   });
 
   it('upper-cases rather than refusing lower case', () => {

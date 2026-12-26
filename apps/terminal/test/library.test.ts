@@ -95,6 +95,8 @@ describe('what this host can offer', () => {
 describe('what the chooser says', () => {
   it('numbers the chapters and tells the player what to type', () => {
     const lines = chooserLines(offered(both));
+    expect(lines[1]?.trim()).toBe('ZERO SOULS ABOARD');
+    expect(lines[2]).toBe('  Type 1-7 to begin.');
     expect(lines.join('\n')).toContain('1  The Wreck');
     expect(lines.join('\n')).toContain('2  The Archive');
     expect(lines.join('\n')).toContain('3  The Harness');

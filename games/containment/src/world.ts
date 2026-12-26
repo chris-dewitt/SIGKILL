@@ -167,6 +167,7 @@ export function epilogue(world?: World): BeatLine[] {
     'LUNA: Berth seventeen. Doc, can we go aboard? Hollis says somebody left a light on in the galley.',
     '',
     '  THE END',
+    '  ZERO SOULS ABOARD',
     '',
   ];
 }

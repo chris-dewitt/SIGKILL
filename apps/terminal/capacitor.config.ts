@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 /**
- * SIGKILL — Android wrapper.
+ * Zero Souls Aboard — Android wrapper.
  *
  * The game is entirely offline. There is no server, no account, no telemetry
  * and no remote asset: Pyodide and every byte of content ship inside the
@@ -10,7 +10,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
  */
 const config: CapacitorConfig = {
   appId: 'org.chrisdewitt.sigkill',
-  appName: 'SIGKILL',
+  appName: 'Zero Souls Aboard',
   webDir: 'dist',
 
   android: {

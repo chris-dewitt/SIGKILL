@@ -42,7 +42,7 @@
     <!--
         Permissions: none.
 
-        SIGKILL is entirely offline. Pyodide, every asset and all content ship
+        Zero Souls Aboard is entirely offline. Pyodide, every asset and all content ship
         inside the package; there is no server, no account and no telemetry.
         Capacitor adds INTERNET by default and it has been removed on purpose,
         so the app *provably* cannot reach the network - a claim worth being
